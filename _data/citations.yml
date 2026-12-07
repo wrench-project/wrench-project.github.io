@@ -1,4 +1,12 @@
 - year: 2026
+  type: Conference
+  title: "Towards Energy-Efficient Cloud Workflow Scheduling: A Comparative Study of Data-Aware, List-Based, and Multi-Objective Strategies"
+  authors: J. Gnimassoun, K. Sidibé, G. Pandry, D. Koffi and N. Ouattara
+  url: https://doi.org/10.1109/ETECOM71863.2026.11811141
+  self: False
+  usage: True
+
+- year: 2026
   type: Workshop
   title: "How far can Network Congestion Awareness Improve Scientific Workflow Scheduling?"
   authors: L.A. Momm Duarte, G.P. Koslovski
