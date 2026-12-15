@@ -169,7 +169,7 @@
     var ends = $$('[data-task-end]', sim).map(function (t) { return +t.getAttribute('data-task-end'); });
     var SIM_SECONDS = 6.2 * 3600;   /* the axis spans about 6 h 12 min */
     var WALL = 1.84;                /* wall-clock seconds shown at the end */
-    var RUN = 6500, HOLD = 2800;    /* ms animating, ms resting on the result */
+    var RUN = 6500, HOLD = 25000;   /* ms animating, ms resting on the result */
     var start = null, visible = true, raf = null;
 
     function pad(n) { return (n < 10 ? '0' : '') + n; }
