@@ -8,13 +8,21 @@
   var $  = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ------------------------------------------------ Sticky header + progress */
+  /* ------------------------------------------------ Fixed header + progress
+     Over the dark hero the header is transparent with light text (.is-stuck
+     adds a dark glass once scrolled a little); past the hero it switches to
+     white glass with dark text (.is-light). Pages without a hero are light. */
   var header = $('#siteHeader');
   var progress = $('#scrollProgress');
+  var hero = $('.hero');
 
   function onScroll() {
     var y = window.pageYOffset || document.documentElement.scrollTop;
-    if (header) header.classList.toggle('is-stuck', y > 8);
+    if (header) {
+      var heroEnd = hero ? hero.offsetHeight - header.offsetHeight : 0;
+      header.classList.toggle('is-stuck', y > 8);
+      header.classList.toggle('is-light', y >= heroEnd);
+    }
     if (progress) {
       var h = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
@@ -34,18 +42,21 @@
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
+      if (header) header.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a') && nav.classList.contains('is-open')) {
         nav.classList.remove('is-open');
+        if (header) header.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
       }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) {
         nav.classList.remove('is-open');
+        if (header) header.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.focus();
       }
@@ -144,6 +155,49 @@
     }
   }
 
+  /* ------------------------------------------------- Hero simulation demo
+     Drives --p (0..1) on #sim: the Gantt bars are revealed up to the cursor
+     and the HUD counts simulated vs wall-clock time. The markup's static state
+     is the finished run, so without JS or with reduced motion nothing moves. */
+  (function () {
+    var sim = $('#sim');
+    if (!sim || reduced || !window.requestAnimationFrame) return;
+    var clock = $('[data-sim-clock]', sim);
+    var wall = $('[data-sim-wall]', sim);
+    var done = $('[data-sim-tasks]', sim);
+    var status = $('[data-sim-status]', sim);
+    var ends = $$('[data-task-end]', sim).map(function (t) { return +t.getAttribute('data-task-end'); });
+    var SIM_SECONDS = 6.2 * 3600;   /* the axis spans about 6 h 12 min */
+    var WALL = 1.84;                /* wall-clock seconds shown at the end */
+    var RUN = 6500, HOLD = 2800;    /* ms animating, ms resting on the result */
+    var start = null, visible = true, raf = null;
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function render(p) {
+      sim.style.setProperty('--p', p.toFixed(4));
+      var s = Math.round(p * SIM_SECONDS);
+      clock.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+      wall.textContent = (p * WALL).toFixed(2) + ' s';
+      var n = ends.filter(function (e) { return e <= p * 100; }).length;
+      done.textContent = n + ' / ' + ends.length;
+      sim.classList.toggle('is-done', p >= 1);
+      status.textContent = p >= 1 ? 'Complete' : 'Simulating';
+    }
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, ((ts - start) % (RUN + HOLD)) / RUN);
+      render(p);
+      raf = visible ? window.requestAnimationFrame(frame) : null;
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible && !raf) raf = window.requestAnimationFrame(frame);
+      }).observe(sim);
+    }
+    raf = window.requestAnimationFrame(frame);
+  })();
+
   /* ------------------------------------------------------------- Count-up */
   var counters = $$('[data-count]');
   if (counters.length) {
@@ -179,15 +233,34 @@
     }
   }
 
-  /* ------------------------------------------------------------ Code tabs */
+  /* ----------------------------------------------------------------- Tabs
+     [data-tabs] groups [data-tab] buttons with [data-pane] panels (and
+     optional [data-pane-name] labels). Arrow keys move between tabs. */
   $$('[data-tabs]').forEach(function (group) {
     var tabs = $$('[data-tab]', group);
     var panes = $$('[data-pane]', group);
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        var name = tab.getAttribute('data-tab');
-        tabs.forEach(function (t) { t.classList.toggle('is-active', t === tab); });
-        panes.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-pane') === name); });
+    var names = $$('[data-pane-name]', group);
+    function select(tab, focus) {
+      var name = tab.getAttribute('data-tab');
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panes.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-pane') === name); });
+      names.forEach(function (n) { n.hidden = n.getAttribute('data-pane-name') !== name; });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.tabIndex = tab.classList.contains('is-active') ? 0 : -1;
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1
+              : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        select(tabs[(i + d + tabs.length) % tabs.length], true);
       });
     });
   });
@@ -196,10 +269,13 @@
   $$('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var sel = btn.getAttribute('data-copy');
-      var src = sel === 'prev' ? btn.closest('[data-copy-scope]') : $(sel);
-      var node = sel === 'prev'
-        ? (src ? src.querySelector('pre') : null)
-        : src;
+      var node;
+      if (sel === 'active') {
+        var group = btn.closest('[data-tabs]');
+        node = group ? $('[data-pane].is-active pre', group) : null;
+      } else {
+        node = $(sel);
+      }
       if (!node) return;
       var text = node.innerText.trim();
       var done = function () {
@@ -319,10 +395,10 @@
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#10141d',
+            backgroundColor: '#11131a',
             padding: 11,
             cornerRadius: 8,
-            titleFont: { family: "'Space Grotesk', sans-serif", size: 12.5 },
+            titleFont: { family: "'Inter', sans-serif", size: 12.5, weight: '600' },
             bodyFont: { size: 12 },
             displayColors: true,
             boxWidth: 9,

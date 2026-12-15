@@ -3,7 +3,7 @@
   <div class="shell">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="/images/logo-horizontal.png" alt="WRENCH" width="168" height="31" />
+        {% include logo.html %}
         <p>An open-source workbench for building accurate, scalable, and reproducible simulators of parallel and distributed computing systems.</p>
         <div class="footer-social">
           <a class="icon-btn" href="https://github.com/wrench-project/wrench" target="_blank" rel="noopener" aria-label="GitHub">{% include icon.html name="github" %}</a>
@@ -15,7 +15,8 @@
 
       <div class="footer-col">
         <h4>Project</h4>
-        <a href="#framework">Framework</a>
+        <a href="#why">Why WRENCH</a>
+        <a href="#how">How it works</a>
         <a href="#install">Download &amp; install</a>
         <a href="https://github.com/wrench-project/wrench/releases" target="_blank" rel="noopener">Release history</a>
         <a href="/wrench/{{ release.version }}/index.html">Documentation</a>
@@ -24,8 +25,8 @@
       <div class="footer-col">
         <h4>Research</h4>
         <a href="#publications">Cite WRENCH</a>
-        <a href="#impact">They use WRENCH</a>
-        <a href="#about">Team &amp; funding</a>
+        <a href="#impact">Publications using WRENCH</a>
+        <a href="#about">Team</a>
       </div>
 
       <div class="footer-col">
@@ -41,7 +42,7 @@
         <h4>Developed by</h4>
         <div class="footer-logos">
           <a href="https://www.ics.hawaii.edu" target="_blank" rel="noopener" title="University of Hawai&#699;i at Mānoa"><img src="/images/logo-uhm.png" alt="University of Hawai&#699;i at Mānoa" loading="lazy" /></a>
-          <a href="https://www.ornl.gov/group/workflows-and-ecosystem-services" target="_blank" rel="noopener" title="Oak Ridge National Laboratory"><img src="/images/logo-ornl.png" alt="Oak Ridge National Laboratory" loading="lazy" /></a>
+          <a href="https://www.ornl.gov/ccsd/" target="_blank" rel="noopener" title="Oak Ridge National Laboratory"><img src="/images/logo-ornl.png" alt="Oak Ridge National Laboratory" loading="lazy" /></a>
         </div>
         <p class="footer-note">Powered by <a href="https://simgrid.org" target="_blank" rel="noopener">SimGrid</a>.</p>
       </div>

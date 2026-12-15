@@ -3,19 +3,19 @@
 
 <header class="site-header" id="siteHeader" data-nav>
   <div class="shell site-header__inner">
-    <a class="brand" href="#top" aria-label="WRENCH home">
-      <img src="/images/logo-horizontal.png" alt="WRENCH" width="150" height="28" />
+    <a class="brand" href="#top">
+      {% include logo.html %}
     </a>
 
     <nav class="site-nav" id="siteNav" aria-label="Main">
       <ul class="site-nav__list" data-spy-nav>
-        <li><a href="#framework">Framework</a></li>
+        <li><a href="#why">Why WRENCH</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#impact">Impact</a></li>
         <li><a href="#install">Install</a></li>
         <li><a href="#publications">Cite</a></li>
-        <li><a href="#impact">Impact</a></li>
         <li><a href="#about">Team</a></li>
-        <li><a href="/wrench/{{ release.version }}/index.html">Docs <span class="ext-dot" aria-hidden="true"></span></a></li>
-        <li><a href="https://eduwrench.org" target="_blank" rel="noopener">Education <span class="ext-dot" aria-hidden="true"></span></a></li>
+        <li><a href="/wrench/{{ release.version }}/index.html">Docs {% include icon.html name="arrow-up-right" %}</a></li>
       </ul>
       <div class="site-nav__aside">
         <a class="icon-btn" href="https://github.com/wrench-project/wrench" target="_blank" rel="noopener" aria-label="WRENCH on GitHub" title="GitHub">{% include icon.html name="github" %}</a>

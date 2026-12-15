@@ -13,11 +13,12 @@ jekyll serve      # → http://localhost:4000
 
 | Path | What it is |
 |------|------------|
-| `index.html` | The site. Sections: hero, `#framework`, capabilities, audiences, `#install`, `#publications` (cite), `#impact`, ecosystem, `#about`, `#community` |
+| `index.html` | The site. Sections: hero (with the animated simulation demo), `#why`, `#how` (also answers the old `#framework`), `#features`, `#use-cases`, `#impact`, `#install`, `#publications` (cite), `#ecosystem`, `#about` (team), `#community` |
 | `_layouts/default.html` | Page shell |
 | `_layouts/redirect.html` | Shell for the stubs in `redirects/` |
 | `redirects/` | Keeps the pre-2026 URLs alive (`/install`, `/about`, `/publications`, `/usages`, `/previousreleases`, `/presentations/`) by redirecting to the matching anchor |
-| `_includes/` | `head`, `nav`, `footer`, and `icon.html` (inline SVG icon set) |
+| `_includes/` | `head`, `nav`, `footer`, `icon.html` (inline SVG icon set), `logo.html` and `mark.html` (the WRENCH logo as inline SVG) |
+| `images/wrench-*.svg` | The WRENCH logo: mark only, horizontal (dark and light wordmark), and stacked |
 | `assets/css/wrench.css` | The whole design system — one file, no framework |
 | `assets/js/site.js` | All behaviour — vanilla JS, no dependencies |
 | `_data/` | Content: releases, citations, team, funding |
@@ -33,15 +34,25 @@ Everything that changes regularly lives in `_data/`:
   `self: False` marks an external group; `usage: True` marks work that built a
   WRENCH-based simulator.
 - **Team change** → `team_current.yml` / `team_previous.yml`.
-- **New grant** → `funding.yml`. NSF award numbers are linked to nsf.gov
-  automatically; set `acknowledge: true` to also list the award in the footer's
-  funding statement.
+- **New grant** → `funding.yml`. Funding appears only in the footer statement,
+  which lists entries with `acknowledge: true`; NSF award numbers are linked to
+  nsf.gov automatically.
 
 Counts on the page (releases, citations, contributors) are computed from these
 files. `numbers.yml` holds only the figures that cannot be derived: lines of
 code and the eduWRENCH module/simulator counts.
 
 ## Notes
+
+- The logo files come from `WRENCH_editable_logos.pptx` (brand colours
+  `#C51F28`, `#FF790B`, `#FFBA00`, wordmark `#303030` in Arial Bold, converted to
+  outlines). `logo.html` draws the wordmark in `currentColor`, so the same include
+  works on the dark hero and on white. `favicon.ico`, `favicon.svg`,
+  `apple-touch-icon.png`, `images/logo-horizontal.png` (kept for external
+  hotlinks) and `images/og-wrench.png` (social card) are all rendered from it.
+- The hero's Gantt chart is an illustration, not a real WRENCH trace. Its bars are
+  listed inline in `index.html` (`kind:start:end`, as % of the timeline);
+  `site.js` animates it and leaves the finished state for no-JS/reduced-motion.
 
 - Icons are inline SVG via `{% include icon.html name="github" %}` — add new ones
   to `_includes/icon.html`. There is no icon font.

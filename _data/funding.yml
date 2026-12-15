@@ -1,9 +1,8 @@
 # Funding history for WRENCH, newest first.
 #
-# Rendered in two places:
-#   * index.html — the "Funding" cards in the About section (every entry)
-#   * _includes/footer.html — the acknowledgement statement (entries with
-#     `acknowledge: true`, which are the grants currently supporting the project)
+# Rendered only in _includes/footer.html, as the acknowledgement statement.
+# Only entries with `acknowledge: true` (the grants currently supporting the
+# project) are listed there; the rest are kept here as the project's record.
 #
 # Award numbers for agency `NSF` are linked to nsf.gov automatically. For any
 # other agency the award is rendered as plain text unless you give it a `url`.
