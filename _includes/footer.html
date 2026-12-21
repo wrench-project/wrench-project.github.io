@@ -4,7 +4,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         {% include logo.html %}
-        <p>An open-source workbench for building accurate, scalable, and reproducible simulators of parallel and distributed computing systems.</p>
+        <p>Open-source software for building accurate, scalable, and reproducible simulators of parallel and distributed computing systems.</p>
         <div class="footer-social">
           <a class="icon-btn" href="https://github.com/wrench-project/wrench" target="_blank" rel="noopener" aria-label="GitHub">{% include icon.html name="github" %}</a>
           <a class="icon-btn" href="{{ site.slack_url }}" target="_blank" rel="noopener" aria-label="Slack">{% include icon.html name="slack" %}</a>
@@ -58,7 +58,7 @@
         {%- else -%}{%- assign cnrs_awards = cnrs_awards | concat: f.awards -%}{%- endif -%}
       {%- endfor -%}
       <p>
-        <strong>Funding.</strong> WRENCH is funded by the U.S. National Science Foundation (NSF) under
+        <strong>Funding.</strong> WRENCH has been funded by the U.S. National Science Foundation (NSF) under
         grant{% if nsf_awards.size > 1 %}s{% endif %}
         {%- for a in nsf_awards %} {% include award.html id=a agency="NSF" %}
           {%- unless forloop.last %}{% if forloop.rindex == 2 %}, and{% else %},{% endif %}{% endunless %}

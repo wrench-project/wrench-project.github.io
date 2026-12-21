@@ -33,12 +33,12 @@ permalink: /
           {% include icon.html name="arrow-right" %}
         </a>
 
-        <h1>Simulate the&nbsp;system <span class="grad">before you build&nbsp;it.</span></h1>
+        <h1>Simulate computer&nbsp;systems <span class="grad">easily and accurately.</span></h1>
 
         <p class="hero__lede">
-          WRENCH is free, open-source software for simulating <strong>supercomputers, clouds,
-          and scientific workflows</strong>. Try a new scheduler, storage design, or workflow
-          system on your laptop: in minutes instead of months, with results anyone can reproduce.
+	WRENCH is free, open-source software for building simulators of parallel and distributed computing systems: <strong>supercomputers running parallel applications</strong>, <strong>clouds running scientific workflows</strong>,
+	<strong>batch-scheduled clusters running HPC workloads</strong>, <strong>serverless providers serving function requests</strong>, <strong>and more</strong>.
+           Evaluate hardware configurations, system designs, application workloads, resource management strategies, or scheduling algorithms on your laptop in minutes, with fully reproducible results. 
         </p>
 
         <div class="hero__actions">
@@ -112,10 +112,10 @@ permalink: /
     </div>
 
     <div class="hero-stats" data-reveal>
-      <div class="hero-stat"><b><span data-count="{{ citation_count }}">{{ citation_count }}</span></b><span>publications using WRENCH</span></div>
+      <div class="hero-stat"><b><span data-count="{{ citation_count }}">{{ citation_count }}</span></b><span>publications that use WRENCH</span></div>
       <div class="hero-stat"><b><span data-count="{{ release_count }}">{{ release_count }}</span></b><span>stable releases since 2017</span></div>
       <div class="hero-stat"><b><span data-count="{{ contributor_count }}">{{ contributor_count }}</span></b><span>researchers and students have contributed</span></div>
-      <div class="hero-stat"><b><span data-count="{{ numbers.modules }}">{{ numbers.modules }}</span></b><span>free teaching modules on eduWRENCH</span></div>
+      <div class="hero-stat"><b><span data-count="{{ numbers.modules }}">{{ numbers.modules }}</span></b><span>free teaching modules on <a href="https://eduwrench.org">eduWRENCH</a></span></div>
     </div>
   </div>
 </section>
@@ -148,31 +148,37 @@ permalink: /
   <div class="shell">
     <div class="section-head section-head--center" data-reveal>
       <p class="eyebrow">Why WRENCH</p>
-      <h2>Real systems are expensive to experiment on. <span class="grad">Simulations shouldn't&nbsp;be.</span></h2>
-      <p class="lede">Testing a new idea on a real supercomputer or cloud costs allocation hours, takes
-        weeks, and rarely gives the same answer twice. WRENCH lets you run those experiments as
-        software instead, and trust the answer.</p>
+      <h2>Experiments on real systems are difficult. <span class="grad">Simulations can help.</span></h2>
+      <p class="lede">Experiments to evaluate system designs, application workloads, or algorithms on real systems take time, often require funds, are not always reproducible or fully observable, and are necessarily limited in scope. Simulators run experiments as software instead, and WRENCH makes it easy to develop simulators of complex systems.</p>
     </div>
 
     <div class="pillars">
       <article class="pillar pillar--red" data-reveal>
         <span class="pillar__icon">{% include icon.html name="shield" %}</span>
         <h3>Accurate</h3>
-        <p>Built on SimGrid's validated models of CPUs, networks, and storage, and checked against
-          real executions of production systems.</p>
+        <p>Built on SimGrid's models of CPUs, networks, and storage devices, and validated against real-world hardware platforms.</p>
       </article>
       <article class="pillar pillar--orange" data-reveal data-delay="1">
         <span class="pillar__icon">{% include icon.html name="bolt" %}</span>
         <h3>Scalable</h3>
-        <p>Simulate thousands of hosts and tasks on a single laptop, in seconds to minutes. Sweeping
-          a thousand configurations overnight becomes routine.</p>
+        <p>Able to simulate thousands of hosts and processes on a single core in seconds to minutes thanks to SimGrid's optimized simulation engine. </p>
       </article>
       <article class="pillar pillar--amber" data-reveal data-delay="2">
         <span class="pillar__icon">{% include icon.html name="refresh" %}</span>
         <h3>Reproducible</h3>
-        <p>Same inputs, same results, every time. Publish the simulator with your paper so reviewers
-          and readers can rerun every figure.</p>
+	<p>Deterministic results by design, allowing others to reproduce experiments. </p>
       </article>
+      <article class="pillar pillar--orange" data-reveal data-delay="3">
+        <span class="pillar__icon">{% include icon.html name="network" %}</span>
+        <h3>Unconstrained</h3>
+	<p>Able to simulate arbitrary platform, system, and application configurations that go beyond those available for real-world experiments. </p>
+      </article>
+      <article class="pillar pillar--red" data-reveal data-delay="4">
+        <span class="pillar__icon">{% include icon.html name="puzzle" %}</span>
+        <h3>Modular</h3>
+	<p>Provides reusable high-level simulation abstractions of compute and storage services for building simulators of complex, heterogeneous systems with little effort.</p>
+      </article>
+
     </div>
   </div>
 </section>
@@ -183,27 +189,27 @@ permalink: /
   <div class="shell">
     <div class="section-head" data-reveal>
       <p class="eyebrow">How it works</p>
-      <h2>From idea to results in three steps</h2>
-      <p class="lede">A WRENCH simulator is a small C++ program. You describe the hardware, plug in
-        the logic you want to study, and run it. WRENCH simulates everything else.</p>
+      <h2>Simulation in four steps</h2>
+      <p class="lede">In the example below, tye WRENCH simulator is a C++ program. It describes the hardware and software platform, implements the logic you want to study, and can simulate arbitrary scenarios.</p>
     </div>
 
     <div class="how" data-tabs>
       <div class="steps" role="tablist" aria-label="Steps" data-reveal>
         <button class="step is-active" type="button" role="tab" aria-selected="true" data-tab="code">
           <span class="step__num">1</span>
-          <span class="step__text"><b>Describe the platform</b><span>Hosts, cores, disks, and network links, from a
-            laptop to a national supercomputer, built in a few lines of code.</span></span>
+          <span class="step__text"><b>Describe a hardware platform</b><span>Hosts, cores, disks, and network links, in code or in XML. </span></span>
+        </button>
+         <button class="step" type="button" role="tab" aria-selected="false" data-tab="code">
+          <span class="step__num">2</span>
+          <span class="step__text"><b>Deploy ready-to-simulate software services (bare-metal server, batch-scheduled cluster, virtualized cloud, serverless provider, storage server, distributed storage systems, etc.), with only a few lines of code. </b></span>
         </button>
         <button class="step" type="button" role="tab" aria-selected="false" data-tab="code">
-          <span class="step__num">2</span>
-          <span class="step__text"><b>Plug in your strategy</b><span>Pick ready-made compute and storage services, then
-            write the controller: the scheduler or algorithm you're actually researching.</span></span>
+          <span class="step__num">3</span>
+	  <span class="step__text"><b>Implement your logic</b><span> as one or more <strong>controller processes</strong> that interact with the deployed services in arbitrary ways via simple APIs. </span></span>
         </button>
         <button class="step" type="button" role="tab" aria-selected="false" data-tab="run">
-          <span class="step__num">3</span>
-          <span class="step__text"><b>Run, sweep, and share</b><span>Each run takes seconds. Sweep thousands of
-            scenarios, then share the simulator so anyone can reproduce your results.</span></span>
+          <span class="step__num">4</span>
+          <span class="step__text"><b>Run and sweep</b><span>Each simulator run typically takes a few seconds, which makes it possible to run thousands of experimental scenarios reproducibly.</span></span>
         </button>
       </div>
 
@@ -222,10 +228,10 @@ permalink: /
   <span class="c-key">auto</span> simulation = wrench::Simulation::createSimulation();
   simulation-&gt;init(&amp;argc, argv);
 
-  <span class="c-com">// 1. The hardware: built in code (an XML file works too)</span>
+  <span class="c-com">// 1. The hardware platform: described programmatically (or via an XML file)</span>
   simulation-&gt;instantiatePlatform(MyPlatform());
 
-  <span class="c-com">// 2. Ready-made services: storage and compute</span>
+  <span class="c-com">// 2. Ready-to-simulate storage and compute services</span>
   <span class="c-key">auto</span> storage = simulation-&gt;add(
       wrench::SimpleStorageService::createSimpleStorageService(
           <span class="c-str">"compute_host"</span>, {<span class="c-str">"/scratch"</span>}));
@@ -234,7 +240,7 @@ permalink: /
       <span class="c-key">new</span> wrench::BareMetalComputeService(
           <span class="c-str">"compute_host"</span>, {<span class="c-str">"compute_host"</span>}, <span class="c-str">""</span>));
 
-  <span class="c-com">// 3. Your strategy: the part you are researching</span>
+  <span class="c-com">// 3. Your own logic implemented as a running process </span>
   simulation-&gt;add(<span class="c-key">new</span> MyController(compute, storage, <span class="c-str">"user_host"</span>));
 
   simulation-&gt;launch();
@@ -260,7 +266,8 @@ permalink: /
       </div>
     </div>
 
-    <!-- Architecture -->
+<!--
+
     <div class="arch">
       <div class="arch__head" data-reveal>
         <h3>What's under the hood</h3>
@@ -289,6 +296,8 @@ permalink: /
         </div>
       </div>
     </div>
+
+-->
   </div>
 </section>
 
@@ -297,52 +306,47 @@ permalink: /
   <div class="shell">
     <div class="section-head section-head--split" data-reveal>
       <div>
-        <p class="eyebrow">What's included</p>
-        <h2>Everything a distributed-computing simulation experiment needs</h2>
+        <p class="eyebrow">What's already provided</p>
+        <h2>Simulated services and simulation capabilities </h2>
       </div>
-      <p class="lede">Simulation building blocks that would otherwise take a year of infrastructure
-        code: already written, validated, and documented.</p>
+      <p class="lede">WRENCH implements a large set of simulated software services that you can re-use directly and compose in any way, several APIs, facilities to import workloads, and rich simulation output capabilities.</p>
     </div>
 
     <div class="features" data-reveal>
       <article class="feature">
         <span class="feature__icon">{% include icon.html name="cpu" %}</span>
-        <h3>Compute services</h3>
-        <p>Bare-metal machines, batch clusters with FCFS and backfilling, virtualized clusters,
-          clouds, and serverless functions.</p>
+        <h3>Compute</h3>
+        <p>Bare-metal machines, batch-scheduled clusters, virtualized clusters, clouds, and serverless providers.</p>
       </article>
       <article class="feature">
         <span class="feature__icon">{% include icon.html name="database" %}</span>
         <h3>Storage &amp; data</h3>
-        <p>File systems, simple and XRootD storage, replica catalogs, caching, and explicit data
-          movement.</p>
+        <p>File systems, simple and XRootD storage, replica catalogs, caching, and explicit data movement.</p>
       </article>
       <article class="feature">
         <span class="feature__icon">{% include icon.html name="network" %}</span>
         <h3>Networks</h3>
-        <p>Any topology, with contention-aware links and routes, and network proximity services.</p>
+        <p>Realistic network protocol simulation, simulation of MPI primitives, network proximity services.</p>
       </article>
       <article class="feature">
         <span class="feature__icon">{% include icon.html name="bolt" %}</span>
         <h3>Energy</h3>
-        <p>Per-host power profiles and power-state control, so you can measure energy alongside
-          runtime.</p>
+        <p>Per-host power profiles and power-state control, so you can measure energy alongside runtime.</p>
       </article>
       <article class="feature">
         <span class="feature__icon">{% include icon.html name="puzzle" %}</span>
-        <h3>Composable</h3>
-        <p>Mix a cloud, a batch queue, and three storage tiers in one scenario, and swap any of
-          them in a line of code.</p>
+        <h3>Arbitrarily Composable</h3>
+        <p>For instance, combine a cloud, a batch queue, a serverless infrastructure, and various storage tiers in one scenario.</p>
       </article>
       <article class="feature">
         <span class="feature__icon">{% include icon.html name="code" %}</span>
         <h3>C++, Python &amp; REST</h3>
-        <p>Write simulators in C++ for speed, drive them from Python, or run WRENCH as a service.</p>
+	<p>Write simulators <a href="{{ docs }}/index.html">in C++</a> for speed, with the <a href="https://wrench-python-api.readthedocs.io/en/latest/">Python API</a>, or as services using the <a href="https://wrench-project.org/wrench/latest/restapi/index.html">REST API</a>. </p>
       </article>
       <article class="feature">
         <span class="feature__icon">{% include icon.html name="layers" %}</span>
         <h3>Real workloads</h3>
-        <p>Replay real workflow traces and batch logs, or generate realistic ones with WfCommons.</p>
+	<p>Replay real workflow traces and batch logs in <a href="https://www.cs.huji.ac.il/labs/parallel/workload/swf.html">Standard Workload Format</a>, or generate realistic ones with <a href="https://wfcommons.org">WfCommons</a>.</p>
       </article>
       <article class="feature">
         <span class="feature__icon">{% include icon.html name="chart" %}</span>
@@ -365,23 +369,17 @@ permalink: /
       <article class="audience audience--res" data-reveal>
         <span class="audience__icon">{% include icon.html name="flask" %}</span>
         <p class="audience__eyebrow">Researchers</p>
-        <h3>Evaluate an idea in a week, not a year</h3>
-        <p>Test scheduling, data-management, and provisioning strategies at scales no testbed
-          will give you.</p>
-        <ul>
-          <li>{% include icon.html name="check" %} Controlled, repeatable experiments</li>
-          <li>{% include icon.html name="check" %} Sweeps over platforms and workloads</li>
-          <li>{% include icon.html name="check" %} Artifacts reviewers can rerun</li>
-        </ul>
-        <a class="link-arrow" href="#impact">See {{ citation_count }} published results {% include icon.html name="arrow-right" %}</a>
+        <h3>Evaluate research ideas quickly and reproducibly</h3>
+	<p>Researchers use WRENCH to study application workload scheduling, data management, hardware platform configurations, and resource provisioning.</p> 
+
+        <a class="link-arrow" href="#impact">See {{ citation_count }} publications that have used WRENCH {% include icon.html name="arrow-right" %}</a>
       </article>
 
       <article class="audience audience--edu" data-reveal data-delay="1">
         <span class="audience__icon">{% include icon.html name="graduation" %}</span>
-        <p class="audience__eyebrow">Educators</p>
-        <h3>Teach distributed computing without a cluster</h3>
-        <p>eduWRENCH turns WRENCH into browser-based lessons, from first-year concepts to
-          graduate coursework.</p>
+        <p class="audience__eyebrow">Educators and learners</p>
+        <h3>Zero-infrastructure parallel and distributed computing education</h3>
+        <p>eduWRENCH uses WRENCH to provide browser-based, simulation-driven, lessons in topics from high-school level to graduate coursework.</p>
         <ul>
           <li>{% include icon.html name="check" %} {{ numbers.modules }} ready-to-assign modules</li>
           <li>{% include icon.html name="check" %} {{ numbers.pedagogic_simulators }} interactive simulators</li>
@@ -393,14 +391,8 @@ permalink: /
       <article class="audience audience--dev" data-reveal data-delay="2">
         <span class="audience__icon">{% include icon.html name="terminal" %}</span>
         <p class="audience__eyebrow">Developers</p>
-        <h3>Try a design change before you ship it</h3>
-        <p>Build a digital twin of a workflow engine or resource manager and see what a change
-          does before it reaches users.</p>
-        <ul>
-          <li>{% include icon.html name="check" %} Model production systems end to end</li>
-          <li>{% include icon.html name="check" %} Real workflow traces from WfCommons</li>
-          <li>{% include icon.html name="check" %} Docker images and a REST API</li>
-        </ul>
+        <h3>Evaluate design changes before deployment</h3>
+	<p>Simulate an existing system and evaluate the performance implications of proposed modifications under a range of workload and platform configurations.</p>
         <a class="link-arrow" href="{{ docs }}/index.html">Read the docs {% include icon.html name="arrow-right" %}</a>
       </article>
     </div>
@@ -413,18 +405,17 @@ permalink: /
     <div class="section-head section-head--split" data-reveal>
       <div>
         <p class="eyebrow">Impact</p>
-        <h2>{{ citation_count }} published results, <span class="grad">and counting</span></h2>
+        <h2>{{ citation_count }} publications <span class="grad">that use WRENCH</span></h2>
       </div>
       <p class="lede">Since {{ first_year }}, WRENCH has supported journal articles, conference papers,
-        and doctoral theses across the workflow, HPC, and distributed-computing communities,
-        more and more of them by groups outside the project.</p>
+      and doctoral theses across several parallel and distributed computing domains. </p>
     </div>
 
     <div class="impact">
       <div class="chart-card" data-reveal>
         <div class="chart-card__head">
           <div>
-            <h3>Publications using WRENCH</h3>
+            <h3>Publications that use WRENCH</h3>
             <p>By year and venue type, {{ first_year }}&ndash;{{ last_year }}</p>
           </div>
         </div>
@@ -440,7 +431,6 @@ permalink: /
       <div class="tiles" data-reveal data-delay="1">
         <div class="tile tile--dark"><b><span data-count="{{ simulator_count }}">{{ simulator_count }}</span></b><span>built their own WRENCH-based simulator</span></div>
         <div class="tile"><b><span data-count="{{ external_count }}">{{ external_count }}</span></b><span>came from groups outside the WRENCH team</span></div>
-        <div class="tile"><b>{{ first_year }}</b><span>first published result, with more every year since</span></div>
       </div>
     </div>
 
@@ -502,10 +492,9 @@ permalink: /
     <div class="section-head section-head--split" data-reveal>
       <div>
         <p class="eyebrow">Get started</p>
-        <h2>Up and running in <span class="grad">minutes</span></h2>
+        <h2>Installation and <span class="grad">WRENCH 101</span></h2>
       </div>
-      <p class="lede">Pull the Docker image with everything preinstalled, or build from source if you
-        plan to contribute. Then work through WRENCH 101.</p>
+      <p class="lede">Pull the Docker image with everything preinstalled, or build from source.  Then start reading through <a href="{{ docs }}/wrench_101.html">WRENCH 101</a>.</p> 
     </div>
 
     <div class="start">
@@ -527,8 +516,8 @@ permalink: /
         </div>
         <div class="release__links">
           <a class="reslink" href="{{ docs }}/installation.html">{% include icon.html name="download" %} Installation guide</a>
-          <a class="reslink" href="{{ docs }}/wrench_101.html">{% include icon.html name="graduation" %} WRENCH 101 (users)</a>
-          <a class="reslink" href="{{ docs }}/wrench_102.html">{% include icon.html name="puzzle" %} WRENCH 102 (developers)</a>
+          <a class="reslink" href="{{ docs }}/wrench_101.html">{% include icon.html name="graduation" %} WRENCH 101</a>
+          <a class="reslink" href="{{ docs }}/wrench_102.html">{% include icon.html name="puzzle" %} WRENCH 102</a>
           <a class="reslink" href="{{ docs }}/api_user.html">{% include icon.html name="book" %} API reference</a>
           <a class="reslink" href="https://hub.docker.com/r/wrenchproject/wrench/" target="_blank" rel="noopener">{% include icon.html name="docker" %} Docker images</a>
           <a class="reslink" href="https://github.com/wrench-project/wrench/releases" target="_blank" rel="noopener">{% include icon.html name="tag" %} All {{ release_count }} releases</a>
@@ -633,7 +622,6 @@ sudo make install</code></pre>
     <div class="section-head section-head--center" data-reveal>
       <p class="eyebrow">Ecosystem</p>
       <h2>Part of a family of open tools</h2>
-      <p class="lede">Open projects that plug directly into WRENCH simulators.</p>
     </div>
 
     <div class="grid grid--3">
@@ -724,9 +712,8 @@ sudo make install</code></pre>
   <div class="shell">
     <div class="cta" data-reveal>
       {% include mark.html class="cta__mark" %}
-      <h2>Your next experiment doesn't need a&nbsp;cluster</h2>
-      <p class="lede">Install WRENCH {{ release.version }}, work through WRENCH 101, and have a
-        simulator running this afternoon. It's free, and the team answers questions.</p>
+      <h2>In a nutshell </h2>
+      <p class="lede">Install WRENCH {{ release.version }}, work through WRENCH 101 and WRENCH 102, create your first simulator, and contact us with questions if need be.</p>
       <div class="cta__actions">
         <a class="btn btn--primary btn--lg" href="{{ docs }}/getting_started.html">Get started {% include icon.html name="arrow-right" class="icon icon--nudge" %}</a>
         <a class="btn btn--glass btn--lg" href="{{ site.slack_url }}" target="_blank" rel="noopener">{% include icon.html name="slack" %} Join the Slack</a>
